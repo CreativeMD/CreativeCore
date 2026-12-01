@@ -2,6 +2,8 @@ package team.creative.creativecore.common.gui.control.simple;
 
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 
 import net.minecraft.util.Mth;
 import team.creative.creativecore.common.gui.GuiControl;
@@ -13,7 +15,7 @@ import team.creative.creativecore.common.gui.style.ControlFormatting;
 
 public class GuiCounterDecimal extends GuiParent {
     
-    public static final DecimalFormat FORMAT = new DecimalFormat("0.##");
+    public static final DecimalFormat FORMAT = new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ENGLISH));
     
     static {
         FORMAT.setRoundingMode(RoundingMode.HALF_UP);
