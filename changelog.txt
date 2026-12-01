@@ -1,3 +1,6 @@
+2.13.57
+Fixed decimal counter not applying decimal format correctly
+
 2.13.56
 Fixed render pose getting reused after tick (very unlikely to occur)
 
