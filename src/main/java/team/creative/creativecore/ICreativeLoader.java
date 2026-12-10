@@ -79,7 +79,7 @@ public interface ICreativeLoader {
     
     public <T> void registerListener(Consumer<T> consumer);
     
-    public float getFluidViscosityMultiplier(Fluid fluid, Level level);
+    public double getFluidViscosityMultiplier(Fluid fluid, Level level);
     
     public float getFriction(LevelAccessor level, BlockPos pos, Entity entity);
     

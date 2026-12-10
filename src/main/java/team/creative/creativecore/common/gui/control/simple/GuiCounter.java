@@ -1,6 +1,5 @@
 package team.creative.creativecore.common.gui.control.simple;
 
-import net.minecraft.util.Mth;
 import team.creative.creativecore.common.gui.GuiControl;
 import team.creative.creativecore.common.gui.GuiParent;
 import team.creative.creativecore.common.gui.IGuiParent;
@@ -31,7 +30,7 @@ public class GuiCounter extends GuiParent {
         this.max = max;
         dist().setFlow(GuiFlow.STACK_X);
         this.setSpacing(1);
-        this.textfield = new GuiTextfield(this, "value", "" + Mth.clamp(value, min, max)).setDim(20, 10).setNumbersIncludingNegativeOnly();
+        this.textfield = new GuiTextfield(this, "value", "" + Math.clamp(value, min, max)).setDim(20, 10).setNumbersIncludingNegativeOnly();
         this.buttons = new GuiParent(this, GuiFlow.STACK_Y);
         this.buttons.setSpacing(0);
         this.buttonsFormatting = buttonsFormatting;
@@ -97,10 +96,10 @@ public class GuiCounter extends GuiParent {
     }
     
     public int getValue() {
-        return Mth.clamp(textfield.parseInteger(), min, max);
+        return Math.clamp(textfield.parseInteger(), min, max);
     }
     
     public void setValue(int value) {
-        textfield.setText("" + Mth.clamp(value, min, max));
+        textfield.setText("" + Math.clamp(value, min, max));
     }
 }

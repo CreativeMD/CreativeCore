@@ -11,7 +11,6 @@ import com.google.gson.JsonPrimitive;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.util.Mth;
 import team.creative.creativecore.Side;
 import team.creative.creativecore.common.config.api.CreativeConfig;
 import team.creative.creativecore.common.config.api.DecimalRangeSupplier;
@@ -271,20 +270,20 @@ public class ConfigTypeNumber {
                     if (isDecimal(clazz)) {
                         CreativeConfig.DecimalRange decRange = key.field().getAnnotation(CreativeConfig.DecimalRange.class);
                         if (decRange != null)
-                            return parseDecimal(clazz, Mth.clamp(value.doubleValue(), decRange.min(), decRange.max()));
+                            return parseDecimal(clazz, Math.clamp(value.doubleValue(), decRange.min(), decRange.max()));
                         CreativeConfig.DecimalRangeSupplier supplier = key.field().getAnnotation(CreativeConfig.DecimalRangeSupplier.class);
                         if (supplier != null) {
                             var s = getDecimalRangeSupplier(supplier.supplier());
-                            return parseDecimal(clazz, Mth.clamp(value.intValue(), s.getMin(), s.getMax()));
+                            return parseDecimal(clazz, Math.clamp(value.intValue(), s.getMin(), s.getMax()));
                         }
                     } else {
                         CreativeConfig.IntRange intRange = key.field().getAnnotation(CreativeConfig.IntRange.class);
                         if (intRange != null)
-                            return parseInt(clazz, Mth.clamp(value.intValue(), intRange.min(), intRange.max()));
+                            return parseInt(clazz, Math.clamp(value.intValue(), intRange.min(), intRange.max()));
                         CreativeConfig.IntRangeSupplier supplier = key.field().getAnnotation(CreativeConfig.IntRangeSupplier.class);
                         if (supplier != null) {
                             var s = getIntRangeSupplier(supplier.supplier());
-                            return parseInt(clazz, Mth.clamp(value.intValue(), s.getMin(), s.getMax()));
+                            return parseInt(clazz, Math.clamp(value.intValue(), s.getMin(), s.getMax()));
                         }
                     }
                 }

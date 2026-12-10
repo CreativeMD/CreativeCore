@@ -92,8 +92,8 @@ public class GuiScreenIntegration extends Screen implements IGuiClientIntegrated
     }
     
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        IGuiClientIntegratedParent.render(this, graphics, this, listener, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        IGuiClientIntegratedParent.render(this, graphics, this, listener);
     }
     
     @Override

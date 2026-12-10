@@ -6,7 +6,6 @@ import java.util.Objects;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.util.Mth;
 import team.creative.creativecore.client.gui.GuiClientParent;
 import team.creative.creativecore.client.render.text.CompiledText;
 import team.creative.creativecore.common.gui.control.simple.GuiButton;
@@ -66,7 +65,7 @@ public class GuiClientTabButton<T extends GuiTabButton, K> extends GuiClientPare
     
     @Override
     public void select(int index, boolean notify) {
-        this.index = Mth.clamp(index, 0, this.data.size() - 1);
+        this.index = Math.clamp(index, 0, this.data.size() - 1);
         
         if (selected != null)
             selected.setFormatting(GuiTabButton.BUTTON_INACTIVE);

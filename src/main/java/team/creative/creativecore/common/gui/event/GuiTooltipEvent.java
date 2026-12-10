@@ -8,12 +8,12 @@ import team.creative.creativecore.common.gui.GuiControl;
 public class GuiTooltipEvent extends GuiControlEvent {
     
     public final List<Component> tooltip;
-    public final boolean extraSpaceAfterFirstLine;
+    public final int linesBeforeSpacing;
     
-    public GuiTooltipEvent(GuiControl control, List<Component> tooltip, boolean extraSpaceAfterFirstLine) {
+    public GuiTooltipEvent(GuiControl control, List<Component> tooltip, int linesBeforeSpacing) {
         super(control);
         this.tooltip = tooltip;
-        this.extraSpaceAfterFirstLine = extraSpaceAfterFirstLine;
+        this.linesBeforeSpacing = linesBeforeSpacing;
     }
     
     @Override

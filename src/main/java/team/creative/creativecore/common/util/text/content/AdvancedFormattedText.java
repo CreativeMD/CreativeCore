@@ -10,12 +10,12 @@ import net.minecraft.network.chat.Style;
 public interface AdvancedFormattedText extends FormattedText {
     
     @Override
-    default <T> Optional<T> visit(ContentConsumer<T> consumer) {
+    default <T> Optional<T> visitUnbounded(ContentConsumer<T> consumer) {
         return Optional.empty();
     }
     
     @Override
-    default <T> Optional<T> visit(StyledContentConsumer<T> consumer, Style style) {
+    default <T> Optional<T> visitUnbounded(StyledContentConsumer<T> consumer, Style style) {
         return Optional.empty();
     }
     

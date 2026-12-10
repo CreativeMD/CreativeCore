@@ -3,7 +3,6 @@ package team.creative.creativecore.client.gui.control.timeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.util.Mth;
 import team.creative.creativecore.client.gui.GuiClientControl;
 import team.creative.creativecore.client.gui.GuiClientParent;
 import team.creative.creativecore.client.gui.control.parent.GuiClientScrollY;
@@ -103,7 +102,7 @@ public class GuiClientTimeline<T extends GuiTimeline> extends GuiClientParent<T>
     @Override
     public boolean mouseScrolled(double x, double y, double delta) {
         if (Minecraft.getInstance().hasShiftDown()) {
-            scrollX.set(Mth.clamp(scrollX.aimed() - delta * 10, 0, maxScrollX));
+            scrollX.set(Math.clamp(scrollX.aimed() - delta * 10, 0, maxScrollX));
             return true;
         }
         if (Minecraft.getInstance().hasControlDown()) {
@@ -116,13 +115,13 @@ public class GuiClientTimeline<T extends GuiTimeline> extends GuiClientParent<T>
     public void scrolled(int width, double x, double delta) {
         x += timelineOffset;
         int focusedTick = Math.max(0, getTimeAtAimed(x));
-        zoom.set(Mth.clamp(zoom.aimed() + delta * basePixelWidth * 2 * Math.max(basePixelWidth * 2, zoom.aimed()) / MAXIMUM_ZOOM, 0, MAXIMUM_ZOOM));
+        zoom.set(Math.clamp(zoom.aimed() + delta * basePixelWidth * 2 * Math.max(basePixelWidth * 2, zoom.aimed()) / MAXIMUM_ZOOM, 0, MAXIMUM_ZOOM));
         int currentTick = Math.max(0, getTimeAtAimed(x));
         double aimedTickWidth = getTickWidthAimed();
         
         double sizeX = timelineOffset * 2 + aimedTickWidth * control.getDuration();
         maxScrollX = Math.max(0, sizeX - width);
-        scrollX.set(Mth.clamp(scrollX.aimed() + (focusedTick - currentTick) * aimedTickWidth, 0, maxScrollX));
+        scrollX.set(Math.clamp(scrollX.aimed() + (focusedTick - currentTick) * aimedTickWidth, 0, maxScrollX));
     }
     
     protected double getTickWidth() {
@@ -135,11 +134,11 @@ public class GuiClientTimeline<T extends GuiTimeline> extends GuiClientParent<T>
     
     public int getTimeAt(double x) {
         double tickWidth = getTickWidth();
-        return Mth.clamp((int) ((x - timelineOffset + tickWidth / 2 + scrollX.current()) / tickWidth), 0, control.getDuration());
+        return Math.clamp((int) ((x - timelineOffset + tickWidth / 2 + scrollX.current()) / tickWidth), 0, control.getDuration());
     }
     
     public int getTimeAtAimed(double x) {
         double tickWidth = getTickWidthAimed();
-        return Mth.clamp((int) ((x - timelineOffset + tickWidth / 2 + scrollX.aimed()) / tickWidth), 0, control.getDuration());
+        return Math.clamp((int) ((x - timelineOffset + tickWidth / 2 + scrollX.aimed()) / tickWidth), 0, control.getDuration());
     }
 }

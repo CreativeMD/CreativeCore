@@ -3,7 +3,6 @@ package team.creative.creativecore.common.gui.control.simple;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 
-import net.minecraft.util.Mth;
 import team.creative.creativecore.common.gui.GuiControl;
 import team.creative.creativecore.common.gui.GuiParent;
 import team.creative.creativecore.common.gui.IGuiParent;
@@ -42,7 +41,7 @@ public class GuiCounterDecimal extends GuiParent {
         this.stepAmount = 1;
         this.setSpacing(1);
         this.setFlow(GuiFlow.STACK_X);
-        this.textfield = new GuiTextfield(this, "value", "" + Mth.clamp(value, min, max)).setDim(30, 10).setFloatOnly();
+        this.textfield = new GuiTextfield(this, "value", "" + Math.clamp(value, min, max)).setDim(30, 10).setFloatOnly();
         this.buttons = new GuiParent(this, GuiFlow.STACK_Y);
         this.buttons.setSpacing(0);
         this.buttonsFormatting = buttonsFormatting;
@@ -111,11 +110,11 @@ public class GuiCounterDecimal extends GuiParent {
     }
     
     public double getValue() {
-        return Mth.clamp(textfield.parseDouble(), min, max);
+        return Math.clamp(textfield.parseDouble(), min, max);
     }
     
     public void setValue(double value) {
-        textfield.setText(getFormat().format(Mth.clamp(value, min, max)));
+        textfield.setText(getFormat().format(Math.clamp(value, min, max)));
         raiseEvent(new GuiControlChangedEvent(GuiCounterDecimal.this));
     }
     

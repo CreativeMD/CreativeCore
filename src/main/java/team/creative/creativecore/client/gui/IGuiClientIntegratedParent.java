@@ -22,7 +22,7 @@ import team.creative.creativecore.common.util.math.geo.Rect;
 
 public interface IGuiClientIntegratedParent extends IGuiIntegratedParent {
     
-    public static void render(IGuiIntegratedParent parent, GuiGraphicsExtractor graphics, Screen screen, ScreenEventListener listener, int mouseX, int mouseY) {
+    public static void render(IGuiIntegratedParent parent, GuiGraphicsExtractor graphics, Screen screen, ScreenEventListener listener) {
         Matrix3x2fStack pose = graphics.pose();
         int width = screen.width;
         int height = screen.height;
@@ -38,7 +38,7 @@ public interface IGuiClientIntegratedParent extends IGuiIntegratedParent {
             if (i == layers.size() - 1) {
                 if (cLayer.hasGrayBackground())
                     ((CreativeGuiGraphics) graphics).verticalGradientRect(0, 0, width, height, -1072689136, -804253680);
-                CreativeCoreClient.postBackgroundEvent(screen, graphics, mouseX, mouseY);
+                CreativeCoreClient.postBackgroundEvent(screen, graphics);
             }
             
             pose.pushMatrix();
@@ -47,7 +47,7 @@ public interface IGuiClientIntegratedParent extends IGuiIntegratedParent {
             pose.translate(offX, offY);
             
             Rect controlRect = new Rect(offX, offY, offX + cLayer.getWidth(), offY + cLayer.getHeight());
-            cLayer.render(graphics, controlRect, screenRect.intersection(controlRect), 1, mouseX, mouseY);
+            cLayer.render(graphics, controlRect, screenRect.intersection(controlRect), 1, graphics.mouseX(), graphics.mouseY());
             pose.popMatrix();
             
             GuiClientControl.scissor(graphics, null);
@@ -61,14 +61,14 @@ public interface IGuiClientIntegratedParent extends IGuiIntegratedParent {
         GuiLayer layer = parent.getTopLayer();
         GuiClientLayer cLayer = (GuiClientLayer) layer.dist();
         
-        GuiTooltipEvent event = cLayer.getTooltipEvent(mouseX - listener.getOffsetX(), mouseY - listener.getOffsetY());
+        GuiTooltipEvent event = cLayer.getTooltipEvent(graphics.mouseX() - listener.getOffsetX(), graphics.mouseY() - listener.getOffsetY());
         if (event != null) {
             layer.raiseEvent(event);
             if (!event.isCanceled()) {
                 var font = Minecraft.getInstance().font;
-                List<ClientTooltipComponent> list = CreativeCoreClient.gatherTooltipComponents(ItemStack.EMPTY, event.tooltip, Optional.empty(), mouseX, graphics.guiWidth(),
-                    graphics.guiHeight(), font);
-                graphics.tooltip(font, list, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, event.extraSpaceAfterFirstLine);
+                List<ClientTooltipComponent> list = CreativeCoreClient.gatherTooltipComponents(ItemStack.EMPTY, event.tooltip, Optional.empty(), graphics.mouseX(), graphics
+                        .guiWidth(), graphics.guiHeight(), font);
+                graphics.tooltip(font, list, graphics.mouseX(), graphics.mouseY(), DefaultTooltipPositioner.INSTANCE, null, event.linesBeforeSpacing);
             }
         }
     }

@@ -4,15 +4,10 @@ import java.util.function.Function;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.MenuType;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -38,14 +33,6 @@ public class CreativeForgeClientLoader implements ICreativeClientLoader {
     public void registerModifyTooltip(TooltipModifier modifier) {
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) -> {
             modifier.modifyTooltip(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip());
-        });
-    }
-    
-    @Override
-    public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>, B extends M> void registerMenu(MenuType<B> menuType,
-            MenuScreens.ScreenConstructor<M, U> screenConstructor) {
-        ModLoadingContext.get().getActiveContainer().getEventBus().addListener((RegisterMenuScreensEvent event) -> {
-            event.register(menuType, screenConstructor);
         });
     }
     

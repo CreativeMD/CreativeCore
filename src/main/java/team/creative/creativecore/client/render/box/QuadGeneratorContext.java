@@ -1,7 +1,5 @@
 package team.creative.creativecore.client.render.box;
 
-import com.mojang.renderpearl.api.vertex.VertexFormat;
-
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import team.creative.creativecore.client.render.VertexFormatUtils;
@@ -12,7 +10,6 @@ public class QuadGeneratorContext {
     public RenderBox box;
     public Facing facing;
     public int color;
-    public VertexFormat format;
     public int uvOffset;
     public BlockPos offset;
     public boolean shouldOverrideColor;
@@ -45,9 +42,8 @@ public class QuadGeneratorContext {
     
     public QuadGeneratorContext() {}
     
-    public void set(VertexFormat format, RenderBox box, Facing facing, int color) {
+    public void set(RenderBox box, Facing facing, int color) {
         this.color = color;
-        this.format = format;
         this.facing = facing;
         this.uvOffset = VertexFormatUtils.blockUvOffset() / 4;
         
@@ -101,7 +97,6 @@ public class QuadGeneratorContext {
     public void clear() {
         box = null;
         facing = null;
-        format = null;
         quad = null;
     }
 }

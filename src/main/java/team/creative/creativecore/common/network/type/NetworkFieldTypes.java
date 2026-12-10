@@ -18,7 +18,7 @@ import com.google.gson.JsonObject;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup.RegistryLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -565,7 +565,7 @@ public class NetworkFieldTypes {
             @Override
             protected Holder readContent(RegistryFriendlyByteBuf buffer) {
                 ResourceKey<?> key = ResourceKey.create(buffer.readRegistryKey(), buffer.readIdentifier());
-                RegistryLookup l = buffer.registryAccess().lookupOrThrow(key.registryKey());
+                HolderGetter l = buffer.registries().lookupOrThrow(key.registryKey());
                 return l.getOrThrow(key);
             }
         }, Holder.class);

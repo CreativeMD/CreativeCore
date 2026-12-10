@@ -275,7 +275,7 @@ public class CompiledText {
         
         public boolean contains(String search) {
             for (FormattedText text : components)
-                if (text.getString().contains(search))
+                if (text.getString(Component.STRING_SIZE_LIMIT).contains(search))
                     return true;
             return false;
         }
@@ -345,7 +345,7 @@ public class CompiledText {
         ComponentCollector tail = new ComponentCollector();
         
         if (text instanceof Component comp) {
-            AdvancedComponentHelper.visit(comp, new AdvancedContentConsumer() {
+            AdvancedComponentHelper.visitUnbounded(comp, new AdvancedContentConsumer() {
                 
                 @Override
                 public Optional accept(Style style, AdvancedContent content) {
@@ -384,7 +384,7 @@ public class CompiledText {
                 }
             }, style);
         } else {
-            text.visit(new FormattedText.StyledContentConsumer<FormattedText>() {
+            text.visitUnbounded(new FormattedText.StyledContentConsumer<FormattedText>() {
                 
                 @Override
                 public Optional<FormattedText> accept(Style style, String text) {

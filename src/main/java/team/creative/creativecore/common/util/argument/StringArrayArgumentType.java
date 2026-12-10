@@ -5,12 +5,14 @@ import java.util.Collection;
 import java.util.List;
 
 import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
-public class StringArrayArgumentType implements ArgumentType<String[]> {
+import net.minecraft.commands.arguments.SerializableArgument;
+
+public class StringArrayArgumentType implements SerializableArgument.ContextFree<String[]> {
     
+    public static final SerializableArgument.Type<StringArrayArgumentType> TYPE = SerializableArgument.singletonType(new StringArrayArgumentType());
     public static final List<String> EXAMPLES = Arrays.asList("name1", "name1,name2", "name1,name2,name3");
     
     public static String[] getStringArray(final CommandContext<?> context, final String name) {
@@ -29,6 +31,11 @@ public class StringArrayArgumentType implements ArgumentType<String[]> {
     @Override
     public Collection<String> getExamples() {
         return EXAMPLES;
+    }
+    
+    @Override
+    public Type<? extends ContextFree<String[]>> type() {
+        return TYPE;
     }
     
 }

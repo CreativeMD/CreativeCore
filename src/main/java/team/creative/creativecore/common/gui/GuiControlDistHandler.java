@@ -45,12 +45,12 @@ public interface GuiControlDistHandler {
     
     public ControlFormattingFlexible setCustomFormatting();
     
-    public void playSound(Holder.Reference<SoundEvent> sound);
+    public void playSound(Holder<SoundEvent> event);
     
     public void playSound(SoundEvent event);
     
-    public void playSound(SoundEvent event, float volume, float pitch);
+    public void playSound(Holder<SoundEvent> event, float volume, float pitch);
     
-    public void playSound(Holder.Reference<SoundEvent> event, float volume, float pitch);
+    public void playSound(SoundEvent event, float volume, float pitch);
     
 }

@@ -36,7 +36,6 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
@@ -164,9 +163,8 @@ public class CreativeFabricLoader implements ICreativeLoader {
     public <T> void registerListener(Consumer<T> consumer) {}
     
     @Override
-    public float getFluidViscosityMultiplier(Fluid fluid, Level level) {
-        // 5.0F is the tick delay of Water
-        return fluid.getTickDelay(level) / 5.0F;
+    public double getFluidViscosityMultiplier(Fluid fluid, Level level) {
+        return fluid.getItemEntityMovementMultiplier(null).orElseGet(() -> 1);
     }
     
     @Override
@@ -211,7 +209,7 @@ public class CreativeFabricLoader implements ICreativeLoader {
     private class CreativeHudElement implements HudElement {
         
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
             for (Consumer consumer : RENDER_GUI) {
                 consumer.accept(graphics);
             }

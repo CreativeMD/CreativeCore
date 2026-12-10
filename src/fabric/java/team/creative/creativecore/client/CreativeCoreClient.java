@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -22,9 +23,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -41,6 +42,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
+import team.creative.creativecore.CommonRegistry;
+import team.creative.creativecore.CommonRegistry.BoundRegistry;
 import team.creative.creativecore.CreativeCore;
 import team.creative.creativecore.Side;
 import team.creative.creativecore.client.gui.integration.ContainerScreenIntegration;
@@ -58,6 +61,19 @@ public class CreativeCoreClient implements ClientModInitializer {
     private static final Minecraft mc = Minecraft.getInstance();
     
     private static final List<String> MOD_CONFIGS = new ArrayList<>();
+    
+    public static final CommonRegistry COMMON_REGISTRY = new CommonRegistry();
+    public static final CommonRegistry.NamespacedRegistry REGISTRY = COMMON_REGISTRY.bindToNamespace(CreativeCore.MODID);
+    
+    public static final BoundRegistry<ScreenConstructor<?, ?>> MENU_SCREENS = REGISTRY.bindToRegistry(BuiltInClientRegistries.MENU_SCREEN);
+    public static final Supplier<ScreenConstructor> GUI_SCREEN_CONSTRUCTOR = MENU_SCREENS.register("container",
+        () -> new ScreenConstructor<ContainerIntegration, ContainerScreenIntegration>() {
+            
+            @Override
+            public ContainerScreenIntegration create(ContainerIntegration container, Inventory inventory, Component component) {
+                return new ContainerScreenIntegration(container, inventory);
+            }
+        });
     
     public static Iterable<String> getModConfigs() {
         return MOD_CONFIGS;
@@ -98,13 +114,7 @@ public class CreativeCoreClient implements ClientModInitializer {
                 }
             });
         });
-        MenuScreens.register(CreativeCore.GUI_CONTAINER, new ScreenConstructor<ContainerIntegration, ContainerScreenIntegration>() {
-            
-            @Override
-            public ContainerScreenIntegration create(ContainerIntegration container, Inventory inventory, Component p_create_3_) {
-                return new ContainerScreenIntegration(container, inventory);
-            }
-        });
+        CreativeCore.loader().register(COMMON_REGISTRY);
         ClientCommandRegistrationCallback.EVENT.register(CreativeCoreClient::commands);
         ClientTickEvents.START_CLIENT_TICK.register(CreativeCoreClient::clientTick);
     }
@@ -114,7 +124,7 @@ public class CreativeCoreClient implements ClientModInitializer {
             scaleableGuiScreen.clientTick();
     }
     
-    public static void postBackgroundEvent(Screen screen, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {}
+    public static void postBackgroundEvent(Screen screen, GuiGraphicsExtractor graphics) {}
     
     public static List<ClientTooltipComponent> gatherTooltipComponents(ItemStack stack, List<? extends FormattedText> textElements, Optional<TooltipComponent> itemComponent, int mouseX, int screenWidth, int screenHeight, Font fallbackFont) {
         List<Either<FormattedText, TooltipComponent>> elements = textElements.stream().map((Function<FormattedText, Either<FormattedText, TooltipComponent>>) Either::left).collect(

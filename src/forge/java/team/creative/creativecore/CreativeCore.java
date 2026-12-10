@@ -8,10 +8,8 @@ import org.apache.logging.log4j.Logger;
 import com.mojang.brigadier.Command;
 
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -24,9 +22,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import team.creative.creativecore.CommonRegistry.BoundRegistry;
+import team.creative.creativecore.CommonRegistry.DeferredHolder;
 import team.creative.creativecore.client.CreativeCoreClient;
 import team.creative.creativecore.common.config.event.ConfigEventHandler;
 import team.creative.creativecore.common.config.gui.ClientSyncGuiLayer;
@@ -61,42 +59,41 @@ public class CreativeCore {
     public static final CreativeNetwork NETWORK = new CreativeNetwork(1, LOGGER, Identifier.tryBuild(CreativeCore.MODID, "main"));
     public static ConfigEventHandler CONFIG_HANDLER;
     
-    public static MenuType<ContainerIntegration> GUI_CONTAINER;
-    
     public static final GuiCreatorBasic CONFIG_OPEN = GuiCreator.register("config", new GuiCreatorBasic((nbt, player) -> new ConfigGuiLayer(player.level()
             .isClientSide(), CreativeConfigRegistry.ROOT, Side.SERVER)));
     public static final GuiCreatorBasic CONFIG_CLIENT_SYNC_OPEN = GuiCreator.register("clientconfig", new GuiCreatorBasic((nbt, player) -> new ClientSyncGuiLayer(player.level()
             .isClientSide(), CreativeConfigRegistry.ROOT)));
     
-    public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPE, MODID);
-    public static final Supplier<SingletonArgumentInfo<StringArrayArgumentType>> STRING_ARRAY_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("string_array",
-        () -> ArgumentTypeInfos.registerByClass(StringArrayArgumentType.class, SingletonArgumentInfo.contextFree(StringArrayArgumentType::stringArray)));
-    public static final Supplier<SingletonArgumentInfo<CreativeTestArgument>> TEST_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("test", () -> ArgumentTypeInfos.registerByClass(
-        CreativeTestArgument.class, SingletonArgumentInfo.contextFree(CreativeTestArgument::test)));
+    public static final CommonRegistry COMMON_REGISTRY = new CommonRegistry();
+    public static final CommonRegistry.NamespacedRegistry REGISTRY = COMMON_REGISTRY.bindToNamespace(MODID);
+    
+    public static final BoundRegistry<SerializableArgument.Type<?>> COMMAND_ARGUMENT_TYPES = REGISTRY.bindToRegistry(BuiltInRegistries.COMMAND_ARGUMENT_TYPE);
+    public static final Supplier<SerializableArgument.Type<StringArrayArgumentType>> STRING_ARRAY_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("string_array",
+        () -> StringArrayArgumentType.TYPE);
+    public static final Supplier<SerializableArgument.Type<CreativeTestArgument>> TEST_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("test", () -> CreativeTestArgument.TYPE);
+    
+    public static final BoundRegistry<MenuType<?>> MENU_TYPES = REGISTRY.bindToRegistry(BuiltInRegistries.MENU);
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerIntegration>> GUI_CONTAINER = MENU_TYPES.register("container", () -> new MenuType<ContainerIntegration>((
+            windowId, playerInv) -> new ContainerIntegration(CreativeCore.GUI_CONTAINER.value(), windowId, playerInv.player), FeatureFlags.VANILLA_SET));
     
     public CreativeCore() {
-        ModLoadingContext.get().getActiveContainer().getEventBus().addListener(this::init);
-        ModLoadingContext.get().getActiveContainer().getEventBus().addListener(this::registerMenus);
-        COMMAND_ARGUMENT_TYPES.register(ModLoadingContext.get().getActiveContainer().getEventBus());
+        var bus = ModLoadingContext.get().getActiveContainer().getEventBus();
+        bus.addListener(this::init);
         
         NeoForge.EVENT_BUS.addListener(this::server);
+        if (LOADER.forge())
+            LOADER.register(COMMON_REGISTRY);
         if (FMLLoader.getCurrent().getDist() == Dist.CLIENT)
-            CreativeCoreClient.load(ModLoadingContext.get().getActiveContainer().getEventBus());
-        
-        GUI_CONTAINER = new MenuType<>((windowId, playerInv) -> new ContainerIntegration(CreativeCore.GUI_CONTAINER, windowId, playerInv.player), FeatureFlags.VANILLA_SET);
+            CreativeCoreClient.load(bus);
     }
     
-    public void registerMenus(RegisterEvent event) {
-        event.register(Registries.MENU, (x) -> x.register(Identifier.tryBuild(MODID, "container"), GUI_CONTAINER));
-    }
-    
-    private void server(final ServerStartingEvent event) {
-        event.getServer().getCommands().getDispatcher().register(Commands.literal("cmdconfig").executes(x -> {
+    private void server(final RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("cmdconfig").executes(x -> {
             CONFIG_OPEN.open(new CompoundTag(), x.getSource().getPlayerOrException());
             return 0;
         }));
         
-        event.getServer().getCommands().getDispatcher().register(Commands.literal("cmdtest").then(Commands.argument("test", CreativeTestArgument.test()).executes(x -> {
+        event.getDispatcher().register(Commands.literal("cmdtest").then(Commands.argument("test", CreativeTestArgument.argument()).executes(x -> {
             var test = CreativeTestArgument.getTest(x, "test");
             if (test == null) {
                 x.getSource().sendFailure(Component.literal("Test could not be found"));

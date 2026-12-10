@@ -38,9 +38,14 @@ public class OpenGuiPacket extends CreativePacket {
         var layer = creator.function.apply(nbt, player);
         if (layer == null)
             return;
-        player.openMenu(new SimpleMenuProvider((id, inventory, x) -> new ContainerIntegration(CreativeCore.GUI_CONTAINER, id, x, layer), Component.literal(creator.getName())));
-        CreativeCore.NETWORK.sendToClient(new OpenGuiPacket(creator.getName(), nbt), player);
-        layer.init();
+        try {
+            player.openMenu(new SimpleMenuProvider((id, inventory, x) -> new ContainerIntegration(CreativeCore.GUI_CONTAINER.value(), id, x, layer), Component.literal(creator
+                    .getName())));
+            CreativeCore.NETWORK.sendToClient(new OpenGuiPacket(creator.getName(), nbt), player);
+            layer.init();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     
 }

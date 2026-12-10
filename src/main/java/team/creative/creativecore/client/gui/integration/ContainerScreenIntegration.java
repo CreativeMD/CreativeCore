@@ -50,8 +50,8 @@ public class ContainerScreenIntegration extends AbstractContainerScreen<Containe
     }
     
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        IGuiClientIntegratedParent.render(getMenu(), graphics, this, listener, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        IGuiClientIntegratedParent.render(getMenu(), graphics, this, listener);
         
         // Update dimensions for JEI
         int minX = Integer.MAX_VALUE;

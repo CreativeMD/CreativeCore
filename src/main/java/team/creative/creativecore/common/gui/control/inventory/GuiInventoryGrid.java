@@ -3,8 +3,9 @@ package team.creative.creativecore.common.gui.control.inventory;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.List;
-import java.util.function.BiFunction;
 import java.util.function.Consumer;
+
+import org.apache.commons.lang3.function.TriFunction;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
@@ -15,6 +16,7 @@ import team.creative.creativecore.common.gui.IGuiParent;
 public class GuiInventoryGrid extends GuiParent implements IGuiInventory {
     
     public final Container container;
+    public final Slot.Section section;
     protected boolean hasFixedSize;
     protected int fixedSize;
     private boolean allChanged = false;
@@ -22,21 +24,22 @@ public class GuiInventoryGrid extends GuiParent implements IGuiInventory {
     private List<Consumer<GuiSlot>> listeners;
     private final List<GuiSlot> slots = new ArrayList<>();
     
-    public GuiInventoryGrid(IGuiParent parent, String name, Container container) {
-        this(parent, name, container, (int) Math.ceil(Math.sqrt(container.getContainerSize())));
+    public GuiInventoryGrid(IGuiParent parent, String name, Container container, Slot.Section section) {
+        this(parent, name, container, (int) Math.ceil(Math.sqrt(container.getContainerSize())), section);
         this.hasFixedSize = false;
     }
     
-    public GuiInventoryGrid(IGuiParent parent, String name, Container container, int cols) {
-        this(parent, name, container, cols, (int) Math.ceil(container.getContainerSize() / (double) cols));
+    public GuiInventoryGrid(IGuiParent parent, String name, Container container, int cols, Slot.Section section) {
+        this(parent, name, container, cols, (int) Math.ceil(container.getContainerSize() / (double) cols), section);
     }
     
-    public GuiInventoryGrid(IGuiParent parent, String name, Container container, int cols, int rows) {
-        this(parent, name, container, cols, rows, (c, i) -> new Slot(c, i, 0, 0));
+    public GuiInventoryGrid(IGuiParent parent, String name, Container container, int cols, int rows, Slot.Section section) {
+        this(parent, name, container, cols, rows, (c, i, s) -> new Slot(c, i, 0, 0, s), section);
     }
     
-    public GuiInventoryGrid(IGuiParent parent, String name, Container container, int cols, int rows, BiFunction<Container, Integer, Slot> slotFactory) {
+    public GuiInventoryGrid(IGuiParent parent, String name, Container container, int cols, int rows, TriFunction<Container, Integer, Slot.Section, Slot> slotFactory, Slot.Section section) {
         super(parent, name);
+        this.section = section;
         this.hasFixedSize = true;
         if (dist() != null)
             dist().setGridDim(cols, rows);
@@ -50,9 +53,9 @@ public class GuiInventoryGrid extends GuiParent implements IGuiInventory {
         return (GuiInventoryGridDist) super.dist();
     }
     
-    protected void createInventoryGrid(BiFunction<Container, Integer, Slot> slotFactory) {
+    protected void createInventoryGrid(TriFunction<Container, Integer, Slot.Section, Slot> slotFactory) {
         for (int i = 0; i < fixedSize; i++)
-            addSlot(new GuiSlot(this, slotFactory.apply(container, i)));
+            addSlot(new GuiSlot(this, slotFactory.apply(container, i, section)));
     }
     
     public GuiInventoryGrid disableSlot(int index) {

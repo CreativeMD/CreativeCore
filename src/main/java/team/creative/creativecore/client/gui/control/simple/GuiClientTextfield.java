@@ -167,7 +167,7 @@ public class GuiClientTextfield<T extends GuiTextfield> extends GuiFocusControl<
         boolean showCursor = this.isFocused() && TextCursorUtils.isCursorVisible(Util.getMillis() - this.focusedTime) && cursorOnScreen;
         int drawX = 0;
         int drawY = 0;
-        int relHighlightPos = Mth.clamp(this.highlightPos - this.displayPos, 0, displayed.length());
+        int relHighlightPos = Math.clamp(this.highlightPos - this.displayPos, 0, displayed.length());
         if (!displayed.isEmpty()) {
             String half = cursorOnScreen ? displayed.substring(0, relCursorPos) : displayed;
             FormattedCharSequence charSequence = this.textFormatter.apply(half, this.displayPos);
@@ -322,7 +322,7 @@ public class GuiClientTextfield<T extends GuiTextfield> extends GuiFocusControl<
     }
     
     public void setCursorPosition(int pos) {
-        this.cursorPos = Mth.clamp(pos, 0, this.text.length());
+        this.cursorPos = Math.clamp(pos, 0, this.text.length());
         this.scrollTo(this.cursorPos);
     }
     
@@ -455,7 +455,7 @@ public class GuiClientTextfield<T extends GuiTextfield> extends GuiFocusControl<
     }
     
     public void setHighlightPos(int pos) {
-        this.highlightPos = Mth.clamp(pos, 0, this.text.length());
+        this.highlightPos = Math.clamp(pos, 0, this.text.length());
         this.scrollTo(this.highlightPos);
     }
     
@@ -473,7 +473,7 @@ public class GuiClientTextfield<T extends GuiTextfield> extends GuiFocusControl<
             else if (pos <= this.displayPos)
                 this.displayPos = this.displayPos - (this.displayPos - pos);
             
-            this.displayPos = Mth.clamp(this.displayPos, 0, this.text.length());
+            this.displayPos = Math.clamp(this.displayPos, 0, this.text.length());
         }
     }
     

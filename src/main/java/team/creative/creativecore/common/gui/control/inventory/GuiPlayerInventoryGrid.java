@@ -1,6 +1,6 @@
 package team.creative.creativecore.common.gui.control.inventory;
 
-import java.util.function.BiFunction;
+import org.apache.commons.lang3.function.TriFunction;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
@@ -10,16 +10,16 @@ import team.creative.creativecore.common.gui.IGuiParent;
 public class GuiPlayerInventoryGrid extends GuiInventoryGrid {
     
     public GuiPlayerInventoryGrid(IGuiParent parent) {
-        super(parent, "player", parent.getPlayer().getInventory(), 9, 4);
+        super(parent, "player", parent.getPlayer().getInventory(), 9, 4, Slot.Section.INVENTORY);
         setExpandableX();
     }
     
     @Override
-    protected void createInventoryGrid(BiFunction<Container, Integer, Slot> slotFactory) {
+    protected void createInventoryGrid(TriFunction<Container, Integer, Slot.Section, Slot> slotFactory) {
         for (int i = 9; i < fixedSize; i++)
-            addSlot(new GuiSlot(this, slotFactory.apply(container, i)));
+            addSlot(new GuiSlot(this, slotFactory.apply(container, i, section)));
         for (int i = 0; i < 9; i++)
-            addSlot(new GuiSlot(this, slotFactory.apply(container, i)));
+            addSlot(new GuiSlot(this, slotFactory.apply(container, i, section)));
     }
     
     @Override

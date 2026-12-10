@@ -16,12 +16,12 @@ public class GuiSlot extends GuiSlotBase {
     private ItemStack lastSend = null;
     private boolean changed = false;
     
-    public GuiSlot(IGuiParent parent, Container container, int index) {
-        this(parent, "", container, index);
+    public GuiSlot(IGuiParent parent, Container container, int index, Slot.Section section) {
+        this(parent, "", container, index, section);
     }
     
-    public GuiSlot(IGuiParent parent, String name, Container container, int index) {
-        this(parent, name + index, new Slot(container, index, 0, 0));
+    public GuiSlot(IGuiParent parent, String name, Container container, int index, Slot.Section section) {
+        this(parent, name + index, new Slot(container, index, 0, 0, section));
     }
     
     public GuiSlot(IGuiParent parent, Slot slot) {

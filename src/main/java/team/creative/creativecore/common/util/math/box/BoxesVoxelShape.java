@@ -13,7 +13,6 @@ import net.minecraft.core.AxisCycle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -189,9 +188,9 @@ public class BoxesVoxelShape extends SliceShape {
     public Optional<Vec3> closestPointTo(Vec3 vec) {
         Vec3 avec3 = null;
         for (ABB bb : boxes) {
-            double d0 = Mth.clamp(vec.x(), bb.minX, bb.maxX);
-            double d1 = Mth.clamp(vec.y(), bb.minY, bb.maxY);
-            double d2 = Mth.clamp(vec.z(), bb.minZ, bb.maxZ);
+            double d0 = Math.clamp(vec.x(), bb.minX, bb.maxX);
+            double d1 = Math.clamp(vec.y(), bb.minY, bb.maxY);
+            double d2 = Math.clamp(vec.z(), bb.minZ, bb.maxZ);
             if (avec3 == null || vec.distanceToSqr(d0, d1, d2) < vec.distanceToSqr(avec3))
                 avec3 = new Vec3(d0, d1, d2);
         }

@@ -4,7 +4,6 @@ import java.util.HexFormat;
 
 import org.joml.Vector3d;
 
-import net.minecraft.util.Mth;
 import team.creative.creativecore.common.util.type.Color;
 
 public class ColorUtils {
@@ -162,7 +161,7 @@ public class ColorUtils {
         int r2 = ((value & 0xff0000) >> 16);
         int g2 = ((value & 0xff00) >> 8);
         int b2 = (value & 0xff);
-        return ColorUtils.rgba(Mth.clamp(r1 - r2, 0, 255), Mth.clamp(g1 - g2, 0, 255), Mth.clamp(b1 - b2, 0, 255), Mth.clamp(a1 - a2, 0, 255));
+        return ColorUtils.rgba(Math.clamp(r1 - r2, 0, 255), Math.clamp(g1 - g2, 0, 255), Math.clamp(b1 - b2, 0, 255), Math.clamp(a1 - a2, 0, 255));
     }
     
     public static int blend(int i1, int i2) {

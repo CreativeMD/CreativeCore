@@ -12,13 +12,17 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
-public class CreativeTestArgument implements ArgumentType<String> {
+public class CreativeTestArgument implements SerializableArgument.ContextFree<String> {
     
-    public static CreativeTestArgument test() {
-        return new CreativeTestArgument();
+    public static final CreativeTestArgument INSTANCE = new CreativeTestArgument();
+    public static final SerializableArgument.Type<CreativeTestArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
+    
+    public static ArgumentType<String> argument() {
+        return INSTANCE.toBrigadier();
     }
     
     public static CreativeTest getTest(final CommandContext<?> context, final String name) {
@@ -39,8 +43,15 @@ public class CreativeTestArgument implements ArgumentType<String> {
     }
     
     @Override
-    public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-        return context.getSource() instanceof SharedSuggestionProvider ? SharedSuggestionProvider.suggest(getAll(), builder) : Suggestions.empty();
+    public Type<? extends ContextFree<String>> type() {
+        return TYPE;
+    }
+    
+    @Override
+    public CompletableFuture<Suggestions> listSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) throws CommandSyntaxException {
+        for (String type : getAll())
+            builder.suggest(type);
+        return builder.buildFuture();
     }
     
     @Override

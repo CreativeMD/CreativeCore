@@ -4,10 +4,12 @@ import static team.creative.creativecore.CreativeCore.LOGGER;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor;
@@ -31,10 +33,11 @@ import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+import team.creative.creativecore.CommonRegistry;
+import team.creative.creativecore.CommonRegistry.BoundRegistry;
 import team.creative.creativecore.CreativeCore;
 import team.creative.creativecore.Side;
 import team.creative.creativecore.client.gui.GuiScreenHandler;
@@ -48,12 +51,27 @@ import team.creative.creativecore.common.gui.integration.ContainerIntegration;
 import team.creative.creativecore.common.gui.style.GuiStyle;
 
 public class CreativeCoreClient {
+    
     private static final ICreativeClientLoader LOADER = new CreativeForgeClientLoader();
+    
+    public static final CommonRegistry COMMON_REGISTRY = new CommonRegistry();
+    public static final CommonRegistry.NamespacedRegistry REGISTRY = COMMON_REGISTRY.bindToNamespace(CreativeCore.MODID);
+    
+    public static final BoundRegistry<ScreenConstructor<?, ?>> MENU_SCREENS = REGISTRY.bindToRegistry(BuiltInClientRegistries.MENU_SCREEN);
+    public static final Supplier<ScreenConstructor> GUI_SCREEN_CONSTRUCTOR = MENU_SCREENS.register("container",
+        () -> new ScreenConstructor<ContainerIntegration, ContainerScreenIntegration>() {
+            
+            @Override
+            public ContainerScreenIntegration create(ContainerIntegration container, Inventory inventory, Component component) {
+                return new ContainerScreenIntegration(container, inventory);
+            }
+        });
     
     public static void load(IEventBus bus) {
         bus.addListener(CreativeCoreClient::init);
-        bus.addListener(CreativeCoreClient::screenEvent);
         bus.addListener(CreativeCoreClient::reloadListener);
+        
+        CreativeCore.loader().register(COMMON_REGISTRY);
         
         // TODO READD QuadLighterMixin, CreativeUnbakedModel, CreativeQuadLighter, CreativePlatformHooks, CreativeModelLoader, CreativeItemModel, CreativeItemBoxModel, CreativeBlockModel
         // TODO READD CreativeBakedQuad, CreativeBakedModel, CreativeBakedBoxModelTranslucent, CreativeBakedBoxModel
@@ -109,24 +127,14 @@ public class CreativeCoreClient {
         });
     }
     
-    public static void screenEvent(RegisterMenuScreensEvent event) {
-        event.register(CreativeCore.GUI_CONTAINER, new ScreenConstructor<ContainerIntegration, ContainerScreenIntegration>() {
-            
-            @Override
-            public ContainerScreenIntegration create(ContainerIntegration container, Inventory inventory, Component p_create_3_) {
-                return new ContainerScreenIntegration(container, inventory);
-            }
-        });
-    }
-    
     @SubscribeEvent
     public static void clientTick(ClientTickEvent.Pre event) {
         if (Minecraft.getInstance().gui.screen() instanceof IScaleableGuiScreen gui)
             gui.clientTick();
     }
     
-    public static void postBackgroundEvent(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        NeoForge.EVENT_BUS.post(new ScreenEvent.Render.Background(screen, graphics, mouseX, mouseY, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+    public static void postBackgroundEvent(Screen screen, GuiGraphicsExtractor graphics) {
+        NeoForge.EVENT_BUS.post(new ScreenEvent.Render.Background(screen, graphics));
     }
     
     public static List<ClientTooltipComponent> gatherTooltipComponents(ItemStack stack, List<? extends FormattedText> textElements, Optional<TooltipComponent> itemComponent,

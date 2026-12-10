@@ -43,8 +43,8 @@ public abstract class GuiClientSlotBase<T extends GuiSlotBase> extends GuiClient
     }
     
     @Override
-    public boolean hasTooltipExtraSpaceAfterFirstLine() {
-        return true;
+    public int linesBeforeSpacing() {
+        return 1;
     }
     
     public boolean isHovered() {

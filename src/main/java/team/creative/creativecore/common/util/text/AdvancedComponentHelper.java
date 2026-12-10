@@ -29,7 +29,7 @@ public class AdvancedComponentHelper {
     }
     
     public static boolean iterateFormatted(Component text, Style style, FormattedSingleSink sink) {
-        return visit(text, new AdvancedContentConsumer() {
+        return visitUnbounded(text, new AdvancedContentConsumer() {
             
             @Override
             public Optional accept(Style style, AdvancedContent content) {
@@ -44,14 +44,14 @@ public class AdvancedComponentHelper {
         }, style).isEmpty();
     }
     
-    public static <T> Optional<T> visit(Component text, AdvancedContentConsumer<T> consumer, Style defaultStyle) {
+    public static <T> Optional<T> visitUnbounded(Component text, AdvancedContentConsumer<T> consumer, Style defaultStyle) {
         Style style = text.getStyle().applyTo(defaultStyle);
-        Optional<T> optional = visit(text.getContents(), consumer, style);
+        Optional<T> optional = visitUnbounded(text.getContents(), consumer, style);
         if (optional.isPresent())
             return optional;
         else {
             for (Component component : text.getSiblings()) {
-                Optional<T> optional1 = visit(component, consumer, style);
+                Optional<T> optional1 = visitUnbounded(component, consumer, style);
                 if (optional1.isPresent())
                     return optional1;
             }
@@ -59,10 +59,10 @@ public class AdvancedComponentHelper {
         }
     }
     
-    public static <T> Optional<T> visit(ComponentContents content, AdvancedContentConsumer<T> consumer, Style style) {
+    public static <T> Optional<T> visitUnbounded(ComponentContents content, AdvancedContentConsumer<T> consumer, Style style) {
         if (content instanceof AdvancedContent adv)
             return adv.visit(consumer, style);
-        return content.visit(consumer, style);
+        return content.visitUnbounded(consumer, style);
     }
     
 }

@@ -172,8 +172,8 @@ public class CreativeForgeLoader implements ICreativeLoader {
     }
     
     @Override
-    public float getFluidViscosityMultiplier(Fluid fluid, Level level) {
-        return fluid.getFluidType().getViscosity() / 1000f;
+    public double getFluidViscosityMultiplier(Fluid fluid, Level level) {
+        return fluid.getExtendedProperties().getItemMovementMultiplier();
     }
     
     @Override

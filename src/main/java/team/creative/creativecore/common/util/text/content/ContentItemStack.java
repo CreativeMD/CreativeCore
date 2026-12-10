@@ -20,13 +20,13 @@ public record ContentItemStack(ItemStack stack) implements AdvancedContent {
             .apply(content, ContentItemStack::new));
     
     @Override
-    public <T> Optional<T> visit(FormattedText.StyledContentConsumer<T> consumer, Style style) {
-        return stack.getHoverName().visit(consumer, style);
+    public <T> Optional<T> visitUnbounded(FormattedText.StyledContentConsumer<T> consumer, Style style) {
+        return stack.getHoverName().visitUnbounded(consumer, style);
     }
     
     @Override
-    public <T> Optional<T> visit(FormattedText.ContentConsumer<T> consumer) {
-        return stack.getHoverName().visit(consumer);
+    public <T> Optional<T> visitUnbounded(FormattedText.ContentConsumer<T> consumer) {
+        return stack.getHoverName().visitUnbounded(consumer);
     }
     
     @Override

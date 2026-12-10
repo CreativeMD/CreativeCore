@@ -1,7 +1,7 @@
 package team.creative.creativecore.common.be;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
@@ -43,8 +43,8 @@ public abstract class BlockEntityCreative extends BlockEntity {
     public abstract void handleUpdate(ValueInput nbt, boolean chunkUpdate);
     
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        return saveWithFullMetadata(provider);
+    public CompoundTag getUpdateTag(Provider registries) {
+        return saveWithFullMetadata(registries);
     }
     
     public void markDirty() {

@@ -11,11 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.resources.Identifier;
@@ -85,12 +85,12 @@ public class GuiGraphicsExtractorMixin implements CreativeGuiGraphics {
     }
     
     @Override
-    public void blit(RenderPipeline renderPipeline, Identifier identifier, int x0, int x1, int y0, int y1, float u, float u2, float v, float v2, int color) {
+    public void blit(GuiPipeline renderPipeline, Identifier identifier, int x0, int x1, int y0, int y1, float u, float u2, float v, float v2, int color) {
         innerBlit(renderPipeline, identifier, x0, x1, y0, y1, u, u2, v, v2, color);
     }
     
     @Shadow
-    public void innerBlit(RenderPipeline renderPipeline, Identifier identifier, int x0, int x1, int y0, int y1, float u, float u2, float v, float v2, int color) {
+    public void innerBlit(GuiPipeline renderPipeline, Identifier identifier, int x0, int x1, int y0, int y1, float u, float u2, float v, float v2, int color) {
         throw new UnsupportedOperationException();
     }
     

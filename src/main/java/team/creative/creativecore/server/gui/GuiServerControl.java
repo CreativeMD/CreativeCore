@@ -2,7 +2,7 @@ package team.creative.creativecore.server.gui;
 
 import java.util.List;
 
-import net.minecraft.core.Holder.Reference;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import team.creative.creativecore.common.gui.GuiControl;
@@ -78,7 +78,7 @@ public class GuiServerControl<T extends GuiControl> implements GuiControlDistHan
     }
     
     @Override
-    public void playSound(Reference<SoundEvent> sound) {}
+    public void playSound(Holder<SoundEvent> sound) {}
     
     @Override
     public void playSound(SoundEvent event) {}
@@ -87,6 +87,6 @@ public class GuiServerControl<T extends GuiControl> implements GuiControlDistHan
     public void playSound(SoundEvent event, float volume, float pitch) {}
     
     @Override
-    public void playSound(Reference<SoundEvent> event, float volume, float pitch) {}
+    public void playSound(Holder<SoundEvent> event, float volume, float pitch) {}
     
 }

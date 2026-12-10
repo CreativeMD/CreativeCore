@@ -8,12 +8,8 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.MenuType;
 
 public class CreativeFabricClientLoader implements ICreativeClientLoader {
     @Override
@@ -29,11 +25,6 @@ public class CreativeFabricClientLoader implements ICreativeClientLoader {
     @Override
     public void registerModifyTooltip(TooltipModifier modifier) {
         ItemTooltipCallback.EVENT.register(modifier::modifyTooltip);
-    }
-    
-    @Override
-    public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>, B extends M> void registerMenu(MenuType<B> menuType, MenuScreens.ScreenConstructor<M, U> screenConstructor) {
-        MenuScreens.register(menuType, screenConstructor);
     }
     
     @Override

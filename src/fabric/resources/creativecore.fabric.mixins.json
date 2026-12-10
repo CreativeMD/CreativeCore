@@ -3,7 +3,6 @@
     "package": "team.creative.creativecore.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
-        "ArgumentTypeInfosAccessor",
         "ConnectionMixin",
         "ModNioResourcePackAccessor",
         "PlayerListMixin",

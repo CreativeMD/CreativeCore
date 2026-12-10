@@ -18,7 +18,6 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -87,13 +86,8 @@ public class LevelAccessorFake implements LevelAccessor {
     }
     
     @Override
-    public BiomeManager getBiomeManager() {
-        return level.getBiomeManager();
-    }
-    
-    @Override
-    public Holder<Biome> getUncachedNoiseBiome(int p_46809_, int p_46810_, int p_46811_) {
-        return level.getUncachedNoiseBiome(p_46809_, p_46810_, p_46811_);
+    public Holder<Biome> getUncachedBiome(int x, int y, int z) {
+        return level.getUncachedBiome(x, y, z);
     }
     
     @Override

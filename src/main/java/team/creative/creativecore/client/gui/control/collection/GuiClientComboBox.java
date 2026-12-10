@@ -6,7 +6,6 @@ import javax.annotation.Nullable;
 
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import team.creative.creativecore.client.gui.control.simple.GuiClientLabel;
 import team.creative.creativecore.client.gui.extension.GuiExtensionCreator;
 import team.creative.creativecore.client.gui.extension.GuiExtensionCreator.ExtensionDirection;
@@ -85,7 +84,7 @@ public class GuiClientComboBox<T extends GuiComboBox<K>, K> extends GuiClientLab
     
     @Override
     public void select(int index, boolean notify) {
-        this.index = Mth.clamp(index, 0, this.data.size() - 1);
+        this.index = Math.clamp(index, 0, this.data.size() - 1);
         
         if (!data.isEmpty())
             selected = data.get(this.index).key;

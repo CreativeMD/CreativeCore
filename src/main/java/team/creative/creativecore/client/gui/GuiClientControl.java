@@ -19,6 +19,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import team.creative.creativecore.client.render.gui.CreativeGuiGraphics;
 import team.creative.creativecore.common.gui.GuiControl;
 import team.creative.creativecore.common.gui.GuiControlDistHandler;
@@ -326,8 +327,8 @@ public abstract class GuiClientControl<T extends GuiControl> implements GuiContr
         return customTooltip;
     }
     
-    public boolean hasTooltipExtraSpaceAfterFirstLine() {
-        return false;
+    public int linesBeforeSpacing() {
+        return 0;
     }
     
     public GuiTooltipEvent getTooltipEvent(double x, double y) {
@@ -347,7 +348,7 @@ public abstract class GuiClientControl<T extends GuiControl> implements GuiContr
         }
         
         if (toolTip != null)
-            return new GuiTooltipEvent(control, toolTip, hasTooltipExtraSpaceAfterFirstLine());
+            return new GuiTooltipEvent(control, toolTip, linesBeforeSpacing());
         return null;
     }
     
@@ -371,22 +372,23 @@ public abstract class GuiClientControl<T extends GuiControl> implements GuiContr
     }
     
     @Override
-    public void playSound(Holder.Reference<SoundEvent> sound) {
-        playSound(sound.value());
+    public void playSound(Holder<SoundEvent> sound) {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound));
     }
     
     @Override
-    public void playSound(SoundEvent event) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event, 1.0F));
+    public void playSound(SoundEvent sound) {
+        playSound(sound, 1, 1);
     }
     
     @Override
-    public void playSound(SoundEvent event, float volume, float pitch) {
+    public void playSound(Holder<SoundEvent> event, float volume, float pitch) {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, volume));
     }
     
     @Override
-    public void playSound(Holder.Reference<SoundEvent> event, float volume, float pitch) {
-        playSound(event.value(), volume, pitch);
+    public void playSound(SoundEvent event, float volume, float pitch) {
+        Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(event.location(), SoundSource.UI, volume, pitch, SoundInstance
+                .createUnseededRandom(), false, 0, SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true));
     }
 }
