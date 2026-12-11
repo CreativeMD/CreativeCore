@@ -1,3 +1,7 @@
+2.13.58
+Added CheckedList
+Added previous method to ICreativeRegistry
+
 2.13.57
 Fixed decimal counter not applying decimal format correctly
 
