@@ -10,6 +10,16 @@ public interface ICreativeRegistry<T> {
     
     public Iterable<T> values();
     
+    public default String previous(String id) {
+        String previous = null;
+        for (String key : names()) {
+            if (key.equals(id) && previous != null) // If previous is not set it will skip it and iterate till the end
+                return previous;
+            previous = key;
+        }
+        return previous;
+    }
+    
     public default String next(String id) {
         String first = null;
         boolean found = false;
