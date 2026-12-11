@@ -42,6 +42,7 @@ import team.creative.creativecore.common.config.gui.GuiInfoStackButton;
 import team.creative.creativecore.common.config.gui.IGuiConfigParent;
 import team.creative.creativecore.common.config.holder.ICreativeConfigHolder;
 import team.creative.creativecore.common.config.key.ConfigKey;
+import team.creative.creativecore.common.config.premade.CheckedList;
 import team.creative.creativecore.common.config.premade.MobEffectConfig;
 import team.creative.creativecore.common.config.premade.NamedList;
 import team.creative.creativecore.common.config.premade.Permission;
@@ -640,6 +641,8 @@ public abstract class ConfigTypeConveration<T> {
         });
         
         registerSpecialType((x) -> List.class.isAssignableFrom(x) || x == ArrayList.class, new ConfigTypeList());
+        
+        registerType(CheckedList.class, new ConfigTypeCheckedList());
         
         final CreativeIngredient temp = new CreativeIngredientBlock(Blocks.DIRT);
         ConfigTypeConveration.registerSpecialType(CreativeIngredient.class::isAssignableFrom, new ConfigTypeConveration<CreativeIngredient>() {
