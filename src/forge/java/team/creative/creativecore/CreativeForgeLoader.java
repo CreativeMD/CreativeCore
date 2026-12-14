@@ -49,7 +49,7 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.EventHooks;
@@ -102,7 +102,7 @@ public class CreativeForgeLoader implements ICreativeLoader {
     
     @Override
     public void registerClientRenderGui(Consumer run) {
-        NeoForge.EVENT_BUS.addListener((RenderGuiEvent.Post x) -> run.accept(x.getGuiGraphics()));
+        NeoForge.EVENT_BUS.addListener((RenderHudEvent.Post x) -> run.accept(x.getGuiGraphics()));
     }
     
     @Override
