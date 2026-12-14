@@ -1,3 +1,6 @@
+2.14.26
+Updated to NeoForge 26.4.0.31-beta
+
 2.14.25
 Fixed any player being able to modify configuration of client fields
 Fixed being able to open block inventories far away
