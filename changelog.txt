@@ -1,3 +1,6 @@
+2.13.59
+Added new method to registerField in ConfigHolderDynamic
+
 2.13.58
 Added CheckedList
 Added previous method to ICreativeRegistry
