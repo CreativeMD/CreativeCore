@@ -6,6 +6,7 @@ import java.lang.reflect.Field;
 
 import team.creative.creativecore.Side;
 import team.creative.creativecore.common.config.converation.ConfigTypeConveration;
+import team.creative.creativecore.common.config.field.ConfigField;
 import team.creative.creativecore.common.config.field.ConfigFieldDynamic;
 import team.creative.creativecore.common.config.key.ConfigKey;
 import team.creative.creativecore.common.config.key.ConfigKeyHolder;
@@ -71,6 +72,15 @@ public class ConfigHolderDynamic extends ConfigHolder<ConfigKey> {
             LOGGER.error(e);
         }
         
+    }
+    
+    public void registerField(String key, ConfigField field, Object defaultValue, ConfigSynchronization synchronization, boolean requiresRestart) {
+        synchronization = this.synchronization != ConfigSynchronization.UNIVERSAL ? this.synchronization : synchronization;
+        
+        if (!ConfigTypeConveration.has(field.getType()))
+            throw new RuntimeException("Field cannot contain holder object, use register value instead");
+        
+        fields.add(key, ConfigKey.of(this, field, key, defaultValue, synchronization, requiresRestart));
     }
     
     @Override
