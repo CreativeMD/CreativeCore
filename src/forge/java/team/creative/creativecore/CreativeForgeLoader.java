@@ -151,4 +151,9 @@ public class CreativeForgeLoader implements ICreativeLoader {
     public boolean onItemToss(ItemEntity item, Player player) {
         return NeoForge.EVENT_BUS.post(new ItemTossEvent(item, player)).isCanceled();
     }
+    
+    @Override
+    public Object getAttachment(Player player, Supplier type) {
+        return player.getData(type);
+    }
 }

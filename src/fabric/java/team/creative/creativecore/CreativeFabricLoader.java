@@ -128,4 +128,9 @@ public class CreativeFabricLoader implements ICreativeLoader {
     public boolean onItemToss(ItemEntity item, Player player) {
         return false;
     }
+    
+    @Override
+    public Object getAttachment(Player player, Supplier type) {
+        return null;
+    }
 }
