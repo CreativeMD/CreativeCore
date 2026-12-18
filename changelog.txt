@@ -1,3 +1,6 @@
+2.13.60
+Added getAttachment to CreativeLoader
+
 2.13.59
 Added new method to registerField in ConfigHolderDynamic
 
