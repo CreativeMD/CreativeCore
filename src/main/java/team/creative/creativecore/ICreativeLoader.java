@@ -68,4 +68,6 @@ public interface ICreativeLoader {
     
     public boolean isModLoaded(String modid);
     
+    public Object getCapability(Player player, Object capatility);
+    
 }

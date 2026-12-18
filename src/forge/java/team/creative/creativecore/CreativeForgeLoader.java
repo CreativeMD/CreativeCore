@@ -18,6 +18,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.LevelTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
@@ -164,5 +165,10 @@ public class CreativeForgeLoader implements ICreativeLoader {
     @Override
     public boolean onItemToss(ItemEntity item, Player player) {
         return MinecraftForge.EVENT_BUS.post(new ItemTossEvent(item, player));
+    }
+    
+    @Override
+    public Object getCapability(Player player, Object capatility) {
+        return player.getCapability((Capability) capatility).orElse(null);
     }
 }
