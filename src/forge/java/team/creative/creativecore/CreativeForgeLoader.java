@@ -421,4 +421,9 @@ public class CreativeForgeLoader implements ICreativeLoader {
             });
         });
     }
+
+    @Override
+    public Object getAttachment(Player player, Supplier type) {
+        return player.getData(type);
+    }
 }

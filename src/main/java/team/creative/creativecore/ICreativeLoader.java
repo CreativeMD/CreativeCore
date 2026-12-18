@@ -174,4 +174,6 @@ public interface ICreativeLoader {
     
     public boolean isModLoaded(String modid);
     
+    public Object getAttachment(Player player, Supplier type);
+    
 }
